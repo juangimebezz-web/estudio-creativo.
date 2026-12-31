@@ -17,7 +17,7 @@
 <script>
 const $=id=>document.getElementById(id);function read(k){try{return JSON.parse(localStorage.getItem('ec_'+k)||'[]')}catch(e){return []}}function write(k,v){localStorage.setItem('ec_'+k,JSON.stringify(v))}
 const titles={inicio:'Tu agencia de marketing.',director:'Dirección estratégica de campañas',imagenes:'Estudio de imágenes',videos:'Estudio de videos',publicidad:'Laboratorio de publicidad',campanas:'Campañas y seguimiento',biblioteca:'Biblioteca creativa',conexiones:'Conexiones e integraciones'};
-function openTab(tab,brand){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('pageTitle').textContent=titles[tab];if(brand&&tab==='director')$('brand').value=brand;if(tab==='campanas')renderCampaigns();if(tab==='biblioteca'){renderLibrary();renderMediaFiles()}}
+function openTab(tab,brand){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('pageTitle').textContent=titles[tab];if(brand&&tab==='director')$('brand').value=brand;if(tab==='campanas')renderCampaigns();if(tab==='biblioteca'){renderLibrary();renderCampaigns();renderMediaFiles()}}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let latest=null;let adsLatest='';
