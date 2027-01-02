@@ -127,14 +127,14 @@ def generate():
     if _origin() not in _allowed_origins():
         return jsonify(error="Origen no permitido."), 403
 
+    if not _valid_access_code():
+        return jsonify(error="Acceso no autorizado. Revisá la clave de acceso."), 401
+
     retry = _rate_limit()
     if retry:
         response = jsonify(error="Límite temporal alcanzado. Intentá más tarde.")
         response.headers["Retry-After"] = str(retry)
         return response, 429
-
-    if not _valid_access_code():
-        return jsonify(error="Acceso no autorizado. Revisá la clave de acceso."), 401
 
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or set(data) - ALLOWED_FIELDS:
